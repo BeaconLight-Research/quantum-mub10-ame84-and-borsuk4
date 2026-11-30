@@ -1,0 +1,73 @@
+# Quantum Information and Discrete Geometry — Exact-Arithmetic Obstructions and Certificates
+
+Four self-contained, independently audited mathematical manuscripts with zero-dependency exact-arithmetic Python verifiers (`python3 -I -S`), covering discrete geometry (Borsuk's problem in $\mathbb{R}^4$, $\mathbb{R}^5$, and $\mathbb{R}^6$) and quantum information (`AME(8,4)` states and mutually unbiased bases in $\mathbb{C}^{10}$).
+
+Every numerical claim in this repository is verified in exact integer, rational (`fractions.Fraction`), or Gaussian integer arithmetic—no floating-point tolerances, no external packages, and no black-box solvers.
+
+---
+
+## Start Here — Human Verification Matrix
+
+Ranked by audit effort for an independent mathematician:
+
+| Paper | Difficulty | Parts Completed (Full vs Partial) | Verification Method | Est. Human Audit Time | Zenodo DOI |
+|---|---|---|---|---|---|
+| **[01. Borsuk's Problem in Dimension 4 (Five-Ball Covering)](01-borsuk-d4-five-balls/)** | Medium-High | **Partial** ($R^2 \ge 123/320$ regime; optimality of threshold open) | Exact rational certificate (`verify_borsuk.py`, `-I -S`) | ~20 min + exact Python check | [10.5281/zenodo.24679029](https://doi.org/10.5281/zenodo.24679029) |
+| **[04. Borsuk's Problem in Dimensions 5 & 6 (Six- & Seven-Ball Covering)](04-borsuk-d5-d6-covering/)** | Medium-High | **Partial** ($d=5$: $R^2 \ge 51/125$, $d=6$: $R^2 \ge 17/40$; full conjecture open) | AST-gated exact rational verifier + Lean 4.33.1 (`verify_borsuk_d5.py`, `-I -S` & `--mutate`, 29 Lean thms, `0 sorry · 0 native_decide`) | ~20 min + exact Python & Lean check | [10.5281/zenodo.24694953](https://doi.org/10.5281/zenodo.24694953) |
+| **[02. Structural Obstructions for `AME(8,4)` Quantum States](02-ame-8-4-obstructions/)** | High | **Partial** (Exact support $\ge 512$ & 4-site complex deformation impossibility; unrestricted existence open) | 3 exact-arithmetic certificates (`verify_ame_support.py`, `verify_ame_graph.py`, `verify_ame_logical.py`, `-I -S`) | ~25 min + exact Python checks | [10.5281/zenodo.24679030](https://doi.org/10.5281/zenodo.24679030) |
+| **[03. Unextendible Partial Third Basis (Four-Ray Quartet) in $\mathbb{C}^{10}$](03-mub10-unextendible-quartet/)** | High | **Partial** (Unextendible 4-ray quartet for 1-parameter non-Fourier Hadamard family; full 11-MUB problem open) | AST-checked exact Gaussian integer verifier: 33-matrix PD + mod-101 rank-441 Macaulay cross-check (`verify_mub10.py`, `-I -S` & `--mutate`) | ~25 min + exact Python `-I -S` & `--mutate` | [10.5281/zenodo.24684408](https://doi.org/10.5281/zenodo.24684408) |
+
+---
+
+## Quick Replay (All Certificates)
+
+Run the full verification suite—including isolated-mode (`-I -S`) execution of every certificate and the `--mutate` negative controls for the $\mathbb{C}^{10}$ MUB quartet and Borsuk $d=5,6$ coverings:
+
+```sh
+./verify_all.sh
+```
+
+### Individual One-Line Replay Commands
+
+**01. Borsuk $d=4$ Five-Ball Covering** ($R^2 \ge 123/320$, squared part diameter $\le 2499/2500$):
+```sh
+python3 -I -S 01-borsuk-d4-five-balls/verify_borsuk.py
+```
+
+**02. `AME(8,4)` Structural Obstructions** (product support $\ge 512$, binary affine dimension $\ge 10$, 34/35 balanced-cut graph tensor and all 70 four-site complex multipliers excluded, logical Pauli stabilizer completion):
+```sh
+python3 -I -S 02-ame-8-4-obstructions/verify_ame_support.py && python3 -I -S 02-ame-8-4-obstructions/verify_ame_graph.py && python3 -I -S 02-ame-8-4-obstructions/verify_ame_logical.py
+```
+
+**03. $\mathbb{C}^{10}$ Unextendible Four-Ray Quartet** (uniform probability gap $> 1/3200$, independent ray perturbation radius $1/10000$, 33-matrix Hermitian Bareiss PD check, and $576 \times 441$ mod-101 Macaulay rank-441 cross-check):
+```sh
+python3 -I -S 03-mub10-unextendible-quartet/verify_mub10.py
+```
+
+**03. Negative Control (`--mutate`, expected exit status 1)** — substitutes columns `0..3` of the independently verified full third basis at $t=1$, confirming both the Macaulay rank check (drops to `434 < 441`) and the 33-matrix PD check (nonpositive leading principal minor of order 5) reject an extendible quartet:
+```sh
+python3 -I -S 03-mub10-unextendible-quartet/verify_mub10.py --mutate
+```
+
+**04. Borsuk $d=5$ & $d=6$ Six- and Seven-Ball Coverings** ($d=5$: $R^2 \ge 51/125$, $c = 249/1000$; $d=6$: $R^2 \ge 17/40$, $c = 499/2000$; plus $d=4$ regression & 29 Lean 4.33.1 theorems):
+```sh
+python3 -I -S 04-borsuk-d5-d6-covering/verify_borsuk_d5.py && python3 -I -S 04-borsuk-d5-d6-covering/verify_borsuk_d5.py --mutate
+```
+
+---
+
+## Repository Contents
+
+Each numbered directory is a self-contained bundle with its compiled PDF, LaTeX source, exact Python verifier(s), local `README.md`, and verification manifest (`VERIFY.md`):
+
+- [`01-borsuk-d4-five-balls/`](01-borsuk-d4-five-balls/) — Five-ball covering of diameter-one sets in $\mathbb{R}^4$ with circumradius squared $R^2 \ge 123/320$, achieving squared part diameter at most $2499/2500$ and four strictly positive completed-square minima.
+- [`02-ame-8-4-obstructions/`](02-ame-8-4-obstructions/) — Exact moment bound proving support $\ge 512$ in every local product basis and binary affine dimension $\ge 10$ for any `AME(8,4)` state, plus an explicit 8-ququart graph tensor achieving 34 of 35 balanced cuts for which every pointwise complex multiplier on any 4 sites leaves a defective cut.
+- [`03-mub10-unextendible-quartet/`](03-mub10-unextendible-quartet/) — Explicit 1-parameter family of non-Fourier complex Hadamard pairs $(E, H(t)/\sqrt{10})$ ($|t|=1$) in $\mathbb{C}^{10}$ and an orthonormal 4-ray quartet $S(t)/\sqrt{10}$ certified unextendible by both a 33-matrix Hermitian positive-definiteness proof (gap $> 1/3200$, perturbation radius $1/10000$) and an independent mod-101 rank-441 Macaulay matrix check, alongside a standalone Lean 4 statement file (`Challenge/Basic.lean`) and detailed technical report (`MUB10_REPORT.md`).
+- [`04-borsuk-d5-d6-covering/`](04-borsuk-d5-d6-covering/) — Extends the dual-simplex covering chain to $d = 5$ ($R^2 \ge 51/125$, 6 balls, squared part diameter $\le 249/250$) and $d = 6$ ($R^2 \ge 17/40$, 7 balls, squared part diameter $\le 499/500$) with an AST-gated zero-float verifier (18/18 negative mutations rejected) and 29 Lean 4.33.1 theorems (`0 sorry · 0 native_decide`, standard axioms only in `LEAN_AXIOMS.txt`).
+
+---
+
+## Requirements
+
+- Python 3.10+ (standard library only; verified with Python 3.15.2 using `-I -S`).
+- Optional: `pdflatex` to rebuild any `paper.pdf` from `paper.tex`.
