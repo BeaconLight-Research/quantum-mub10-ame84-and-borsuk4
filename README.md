@@ -1,6 +1,6 @@
 # Quantum Information and Discrete Geometry — Exact-Arithmetic Obstructions and Certificates
 
-Four self-contained, independently audited mathematical manuscripts with zero-dependency exact-arithmetic Python verifiers (`python3 -I -S`), covering discrete geometry (Borsuk's problem in $\mathbb{R}^4$, $\mathbb{R}^5$, and $\mathbb{R}^6$) and quantum information (`AME(8,4)` states and mutually unbiased bases in $\mathbb{C}^{10}$).
+Five self-contained, independently audited mathematical manuscripts with zero-dependency exact-arithmetic Python verifiers (`python3 -I -S`), covering discrete geometry (Borsuk's problem in $\mathbb{R}^4$, $\mathbb{R}^5$, and $\mathbb{R}^6$), $\mathrm{CAT}(0)$ metric geometry for odd-cycle tensor rank ($C_7, C_9, C_{11}$), and quantum information (`AME(8,4)` states and mutually unbiased bases in $\mathbb{C}^{10}$).
 
 Every numerical claim in this repository is verified in exact integer, rational (`fractions.Fraction`), or Gaussian integer arithmetic—no floating-point tolerances, no external packages, and no black-box solvers.
 
@@ -8,7 +8,7 @@ Every numerical claim in this repository is verified in exact integer, rational 
 
 ## Start Here — Human Verification Matrix
 
-**Verification Coverage Summary:** **1 of 4** manuscripts (`04-borsuk-d5-d6-covering`) includes a complete Lean 4.33.1 formalization (`0 sorry`): `Lean 4 + Exact Verifier + LaTeX PDF`. The remaining **3 of 4** manuscripts (`01`, `02`, `03`) use **`Exact Verifier (Python/C++) + LaTeX PDF (No Lean 4)`** (note: `03-mub10-unextendible-quartet/Challenge/Basic.lean` is a statement-only Lean 4 file with `sorry`, not a formal proof).
+**Verification Coverage Summary:** **2 of 5** manuscripts (`04-borsuk-d5-d6-covering`, `05-cat0-odd-cycle-tensor-rank`) include complete Lean 4.33.1 formalizations (`0 sorry`): `Lean 4 + Exact Verifier + LaTeX PDF`. The remaining **3 of 5** manuscripts (`01`, `02`, `03`) use **`Exact Verifier (Python/C++) + LaTeX PDF (No Lean 4)`** (note: `03-mub10-unextendible-quartet/Challenge/Basic.lean` is a statement-only Lean 4 file with `sorry`, not a formal proof).
 
 Ranked by audit effort for an independent mathematician:
 
@@ -18,6 +18,7 @@ Ranked by audit effort for an independent mathematician:
 | **[04. Borsuk's Problem in Dimensions 5 & 6 (Six- & Seven-Ball Covering)](04-borsuk-d5-d6-covering/)** | Medium-High | **Partial** ($d=5$: $R^2 \ge 51/125$, $d=6$: $R^2 \ge 17/40$; full conjecture open) | `Lean 4 + Exact Verifier + LaTeX PDF` | AST-gated exact rational verifier + Lean 4.33.1 (`verify_borsuk_d5.py`, `-I -S` & `--mutate`, 29 Lean thms, `0 sorry · 0 native_decide`) | ~20 min + exact Python & Lean check | [10.5281/zenodo.24694953](https://doi.org/10.5281/zenodo.24694953) |
 | **[02. Structural Obstructions for `AME(8,4)` Quantum States](02-ame-8-4-obstructions/)** | High | **Partial** (Exact support $\ge 512$ & 4-site complex deformation impossibility; unrestricted existence open) | `Exact Verifier (Python/C++) + LaTeX PDF (No Lean 4)` | 3 exact-arithmetic certificates (`verify_ame_support.py`, `verify_ame_graph.py`, `verify_ame_logical.py`, `-I -S`) | ~25 min + exact Python checks | [10.5281/zenodo.24679030](https://doi.org/10.5281/zenodo.24679030) |
 | **[03. Unextendible Partial Third Basis (Four-Ray Quartet) in $\mathbb{C}^{10}$](03-mub10-unextendible-quartet/)** | High | **Partial** (Unextendible 4-ray quartet for 1-parameter non-Fourier Hadamard family; full 11-MUB problem open) | `Exact Verifier (Python/C++) + LaTeX PDF (No Lean 4)` *(statement-only `Challenge/Basic.lean` with `sorry`)* | AST-checked exact Gaussian integer verifier: 33-matrix PD + mod-101 rank-441 Macaulay cross-check (`verify_mub10.py`, `-I -S` & `--mutate`) | ~25 min + exact Python `-I -S` & `--mutate` | [10.5281/zenodo.24684408](https://doi.org/10.5281/zenodo.24684408) |
+| **[05. CAT(0) Odd-Cycle Tensor Rank Bounds ($C_7, C_9, C_{11}$) & Intrinsic CN 4-Point Theorem](05-cat0-odd-cycle-tensor-rank/)** | High | **Conditional** ($E(C_7) \le 153/25$, $E(C_9) \le 1619/200$, $E(C_{11}) \le 403/40$ + §7 CN 4-point proof; conditional on `arXiv:2611.36285` Thm 2.3 & Zhou Thm 2.2; zero $\omega=9/4$ dependence) | `Lean 4 + Exact Verifier + LaTeX PDF` | Dual-language exact-rational B&B verifiers (AST-gated Python `-I -S` + C++17 UBSan/ASan, 0/21 mutants) + core Lean 4.33.1 (`0 sorry · 0 native_decide`) | ~20 min + `./verify_all.sh` | [`cat0-odd-cycle-tensor-rank-v1.0.0`](https://github.com/idirectships/solved-conjectures/releases/tag/cat0-odd-cycle-tensor-rank-v1.0.0) |
 
 ---
 
@@ -56,6 +57,11 @@ python3 -I -S 03-mub10-unextendible-quartet/verify_mub10.py --mutate
 python3 -I -S 04-borsuk-d5-d6-covering/verify_borsuk_d5.py && python3 -I -S 04-borsuk-d5-d6-covering/verify_borsuk_d5.py --mutate
 ```
 
+**05. CAT(0) Odd-Cycle Tensor Rank Bounds ($C_7, C_9, C_{11}$)** ($E(C_7) \le 153/25 < 49/8$, $E(C_9) \le 1619/200 < 81/10$, $E(C_{11}) \le 403/40 < 121/12$; Python `-I -S` + C++17 UBSan/ASan + `--mutate` + Lean 4.33.1):
+```sh
+./05-cat0-odd-cycle-tensor-rank/verify_all.sh
+```
+
 ---
 
 ## Repository Contents
@@ -66,6 +72,7 @@ Each numbered directory is a self-contained bundle with its compiled PDF, LaTeX 
 - [`02-ame-8-4-obstructions/`](02-ame-8-4-obstructions/) — Exact moment bound proving support $\ge 512$ in every local product basis and binary affine dimension $\ge 10$ for any `AME(8,4)` state, plus an explicit 8-ququart graph tensor achieving 34 of 35 balanced cuts for which every pointwise complex multiplier on any 4 sites leaves a defective cut.
 - [`03-mub10-unextendible-quartet/`](03-mub10-unextendible-quartet/) — Explicit 1-parameter family of non-Fourier complex Hadamard pairs $(E, H(t)/\sqrt{10})$ ($|t|=1$) in $\mathbb{C}^{10}$ and an orthonormal 4-ray quartet $S(t)/\sqrt{10}$ certified unextendible by both a 33-matrix Hermitian positive-definiteness proof (gap $> 1/3200$, perturbation radius $1/10000$) and an independent mod-101 rank-441 Macaulay matrix check, alongside a statement-only Lean 4 stub (`Challenge/Basic.lean`, contains `sorry`; no Lean 4 proof) and detailed technical report (`MUB10_REPORT.md`).
 - [`04-borsuk-d5-d6-covering/`](04-borsuk-d5-d6-covering/) — Extends the dual-simplex covering chain to $d = 5$ ($R^2 \ge 51/125$, 6 balls, squared part diameter $\le 249/250$) and $d = 6$ ($R^2 \ge 17/40$, 7 balls, squared part diameter $\le 499/500$) with an AST-gated zero-float verifier (18/18 negative mutations rejected) and 29 Lean 4.33.1 theorems (`0 sorry · 0 native_decide`, standard axioms only in `LEAN_AXIOMS.txt`).
+- [`05-cat0-odd-cycle-tensor-rank/`](05-cat0-odd-cycle-tensor-rank/) — Strict exact-rational CAT(0) upper bounds beating Zhou's ceiling for $C_7$ ($153/25 < 49/8$, 527 leaves), $C_9$ ($1619/200 < 81/10$, 525 leaves), and $C_{11}$ ($403/40 < 121/12$, 1,326 leaves) plus a 3-line intrinsic Bruhat–Tits CN 4-point proof answering Section 7 of `arXiv:2611.36285` without Reshetnyak majorization (explicitly conditional on `arXiv:2611.36285` Thm 2.3 and Zhou Thm 2.2; zero $\omega = 9/4$ dependence), verified by AST-gated Python `-I -S`, C++17 UBSan+ASan (`0` mutants survived), and core Lean 4.33.1 (`0 sorry · 0 native_decide`).
 
 ---
 
