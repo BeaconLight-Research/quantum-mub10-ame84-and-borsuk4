@@ -1,0 +1,29 @@
+# Quantum Information and Discrete Geometry — Exact-Arithmetic Obstructions and Certificates
+
+> Twelve self-contained manuscripts with zero-dependency exact-arithmetic Python verifiers (`python3 -I -S`), dual C++17 UBSan/ASan checkers (papers 05-12), and Lean 4.33.1 formalizations (9 of 12 papers, 0 sorry) covering Borsuk's problem (d=4,5,6), AME(8,4), C^10 MUBs, and CAT(0) graph tensor rank.
+
+## Quick Facts
+- Author: Drew Garman <dru@drewgarman.dev>
+- Repository: https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4
+- MSC2020: 52C17, 81P40, 15A69, 51F99, 68V20
+- Domains & Established Results:
+  - Discrete Geometry (01, 04): Borsuk covering regimes in R^4 (R^2 >= 123/320, DOI: 10.5281/zenodo.24679029), R^5 (R^2 >= 51/125), and R^6 (R^2 >= 17/40, 29 Lean 4.33.1 theorems, DOI: 10.5281/zenodo.24694953).
+  - Quantum Information (02, 03): AME(8,4) product support >= 512 and 4-site complex multiplier obstruction (DOI: 10.5281/zenodo.24679030); unextendible 4-ray quartet in C^10 for 1-parameter non-Fourier Hadamard family (DOI: 10.5281/zenodo.24684408).
+  - CAT(0) Graph Tensor Rank (05-12): Strict exact-rational upper bounds below Zhou's copositive ceiling (with Kaplan-verified exact P* witnesses) for odd cycles (C_7, C_9, C_11), cubic graphs (n<=10, famous 12-vertex, GP(7,2), GP(8,2)), strongly regular & circulant graphs, quartic graphs (n<=9), Platonic Icosahedron, and odd antiprisms (A_5, A_7), plus intrinsic Bruhat-Tits CN 4-point proof.
+- Honest Scope Boundaries: Borsuk d=4..6, unrestricted AME(8,4) existence, and the full 11-MUB problem in C^10 remain open. CAT(0) papers 05-12 are explicitly conditional on arXiv:2611.36285 Thm 2.3 and Zhou Thm 2.2 (zero omega=9/4 dependence). Paper 03 has a statement-only Lean stub with sorry (no Lean proof).
+- One-Command Verification: `./verify_all.sh`
+
+## Key Files & Directories
+- `README.md`: Ranked verification matrix, exact statements, Zenodo DOIs, and individual replay commands.
+- `verify_all.sh`: Full isolated-mode exact-arithmetic and negative-control test runner.
+- `01-borsuk-d4-five-balls/` through `12-cat0-antiprism-tensor-rank/`: Self-contained manuscript, verifier, and Lean 4 directories.
+- `CITATION.cff`: Machine-readable citation metadata.
+
+## Related Repositories & Contact
+- 2027 Lean 4 Preprints Hub: https://github.com/idirectships/beaconlight-lean4-preprints-2027
+- Solved Conjectures Monorepo: https://github.com/idirectships/solved-conjectures
+- Alan Lew Conjecture 1.5: https://github.com/idirectships/alan-lew-conjecture-1-5
+- Erdős Certified Proofs (#128, #170, #19, #610): https://github.com/idirectships/erdos-170-19-610-certified-proofs
+- General Relativity Black-Hole Theorems: https://github.com/idirectships/general-relativity-black-hole-theorems
+- Spectral Graph & Simplicial Theorems: https://github.com/idirectships/spectral-graph-and-simplicial-theorems
+- Independent Validation / Peer Review: https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4/issues or dru@drewgarman.dev

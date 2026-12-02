@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these certificates, formalizations, or manuscripts, please cite this repository as below."
+title: "Quantum Information and Discrete Geometry — Exact-Arithmetic Obstructions and Certificates"
+type: software
+authors:
+  - family-names: "Garman"
+    given-names: "Drew"
+    email: "dru@drewgarman.dev"
+    affiliation: "BeaconLight Research / iDirect Ships"
+repository-code: "https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4"
+url: "https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4"
+license: "MIT"
+date-released: "2026-12-01"
+keywords:
+  - "Borsuk problem"
+  - "AME(8,4)"
+  - "mutually unbiased bases"
+  - "quantum information"
+  - "CAT(0) metric geometry"
+  - "tensor rank"
+  - "discrete geometry"
+  - "Lean 4"
+  - "exact arithmetic"

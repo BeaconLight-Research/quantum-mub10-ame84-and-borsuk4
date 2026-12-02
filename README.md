@@ -129,3 +129,30 @@ Each numbered directory is a self-contained bundle with its compiled PDF, LaTeX 
 
 - Python 3.10+ (standard library only; verified with Python 3.15.2 using `-I -S`).
 - Optional: `pdflatex` to rebuild any `paper.pdf` from `paper.tex`.
+
+---
+
+## Quick Facts & Verification
+
+| Field | Value |
+|---|---|
+| **MSC2020** | `52C17` (Packing and covering in $n$ dimensions), `81P40` (Quantum entanglement & MUBs), `15A69` (Multilinear algebra & tensor rank), `51F99` (Metric geometry / $\mathrm{CAT}(0)$ spaces), `68V20` (Formalization of mathematics) |
+| **Scope of Collection** | 12 manuscripts: Borsuk's problem coverings in $d \in \{4,5,6\}$ (`01`, `04`); quantum information obstructions for `AME(8,4)` and $\mathbb{C}^{10}$ MUBs (`02`, `03`); and 8 $\mathrm{CAT}(0)$ graph tensor-rank papers (`05–12`) strictly improving Zhou's copositive ceiling on odd cycles, cubic, strongly regular/circulant, quartic, icosahedron, and odd antiprism graphs |
+| **Scope Boundaries** | Borsuk $d=4,5,6$, unrestricted `AME(8,4)` existence, and the full 11-MUB problem in $\mathbb{C}^{10}$ remain open (all results are explicit partial regimes/obstructions); papers `05–12` are explicitly conditional on `arXiv:2611.36285` Thm 2.3 and Zhou Thm 2.2 (with zero $\omega = 9/4$ dependence) |
+| **Formal & Exact Verification** | Zero-dependency `python3 -I -S` exact rational/integer verifiers + `--mutate` negative controls across all 12 papers; dual C++17 UBSan/ASan verifiers on `05–12`; complete `0 sorry` Lean 4.33.1 formalizations on 9 of 12 papers (`04–12`; `03` contains a statement-only stub with `sorry`, no Lean proof) |
+| **One-Command Check** | `./verify_all.sh` |
+
+---
+
+## For Mathematicians & Referees — Independent Validation
+
+Independent verification, certificate audits, and counterexample reports are welcomed.
+
+- **Report issues or counterexamples:** Open a [GitHub Issue](https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4/issues) or email **Drew Garman** at `dru@drewgarman.dev`.
+- **2027 Lean 4 Preprints Hub:** [idirectships/beaconlight-lean4-preprints-2027](https://github.com/idirectships/beaconlight-lean4-preprints-2027)
+- **Sibling Mathematical Repositories:**
+  - [idirectships/solved-conjectures](https://github.com/idirectships/solved-conjectures) — Archival monorepo across 51 open-problem bundles
+  - [idirectships/alan-lew-conjecture-1-5](https://github.com/idirectships/alan-lew-conjecture-1-5) — Alan Lew's Conjecture 1.5 (Lean 4.33.1 + 12 exact certificates)
+  - [idirectships/erdos-170-19-610-certified-proofs](https://github.com/idirectships/erdos-170-19-610-certified-proofs) — Open Erdős problems (`#128`, `#170`, `#19`, `#610`)
+  - [idirectships/general-relativity-black-hole-theorems](https://github.com/idirectships/general-relativity-black-hole-theorems) — 15 black-hole theorems in mathematical general relativity
+  - [idirectships/spectral-graph-and-simplicial-theorems](https://github.com/idirectships/spectral-graph-and-simplicial-theorems) — Spectral graph, simplicial, and Steklov theorems
